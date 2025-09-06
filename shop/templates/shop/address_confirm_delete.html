@@ -1,0 +1,28 @@
+<!-- shop/templates/shop/address_confirm_delete.html -->
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}删除地址 - 我的商城{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>确认删除地址</h1>
+    
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">您确定要删除以下地址吗？</h5>
+            <p class="card-text">
+                <strong>收货人:</strong> {{ address.receiver }}<br>
+                <strong>电话:</strong> {{ address.phone }}<br>
+                <strong>地址:</strong> {{ address.province }} {{ address.city }} {{ address.district }} {{ address.address_detail }}
+            </p>
+            
+            <form method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">确认删除</button>
+            </form>
+            <a href="{% url 'shop:address_list' %}" class="btn btn-secondary">取消</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

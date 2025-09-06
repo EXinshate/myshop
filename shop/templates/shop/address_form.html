@@ -1,0 +1,77 @@
+<!-- shop/templates/shop/address_form.html -->
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - 我的商城{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ title }}</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="{{ form.receiver.id_for_label }}" class="form-label">{{ form.receiver.label }}</label>
+                    {{ form.receiver }}
+                    {% if form.receiver.errors %}
+                        <div class="text-danger">{{ form.receiver.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}
+                        <div class="text-danger">{{ form.phone.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.province.id_for_label }}" class="form-label">{{ form.province.label }}</label>
+                        {{ form.province }}
+                        {% if form.province.errors %}
+                            <div class="text-danger">{{ form.province.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.city.id_for_label }}" class="form-label">{{ form.city.label }}</label>
+                        {{ form.city }}
+                        {% if form.city.errors %}
+                            <div class="text-danger">{{ form.city.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ form.district.id_for_label }}" class="form-label">{{ form.district.label }}</label>
+                        {{ form.district }}
+                        {% if form.district.errors %}
+                            <div class="text-danger">{{ form.district.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="{{ form.address_detail.id_for_label }}" class="form-label">{{ form.address_detail.label }}</label>
+                    {{ form.address_detail }}
+                    {% if form.address_detail.errors %}
+                        <div class="text-danger">{{ form.address_detail.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3 form-check">
+                    {{ form.is_default }}
+                    <label class="form-check-label" for="{{ form.is_default.id_for_label }}">{{ form.is_default.label }}</label>
+                    {% if form.is_default.errors %}
+                        <div class="text-danger">{{ form.is_default.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="{% url 'shop:address_list' %}" class="btn btn-secondary">取消</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

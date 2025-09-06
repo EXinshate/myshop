@@ -1,0 +1,62 @@
+<!-- shop/templates/shop/orders.html -->
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}我的订单 - 我的商城{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>我的订单</h1>
+    
+    {% if orders %}
+        <div class="row">
+            {% for order in orders %}
+            <div class="col-12 mb-3">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">订单号: {{ order.order_number }}</h5>
+                            <small class="text-muted">{{ order.created_at }}</small>
+                        </div>
+                        <div>
+                            <span class="badge {% if order.status == 'pending' %}bg-warning{% elif order.status == 'paid' %}bg-info{% elif order.status == 'shipped' %}bg-primary{% elif order.status == 'completed' %}bg-success{% elif order.status == 'cancelled' %}bg-secondary{% endif %}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                {% for item in order.items.all %}
+                                <div class="d-flex mb-2">
+                                    <div>
+                                        <h6 class="mb-0">{{ item.product.name }}</h6>
+                                        <small class="text-muted">数量: {{ item.quantity }} | 单价: ¥{{ item.price }}</small>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-4">
+                                <p class="mb-1">总金额: <strong class="text-danger">¥{{ order.total_amount }}</strong></p>
+                                <p class="mb-1">收货人: {{ order.receiver_name }}</p>
+                                <p class="mb-2">联系电话: {{ order.receiver_phone }}</p>
+                                <a href="{% url 'shop:order_detail' order.id %}" class="btn btn-outline-primary btn-sm">查看详情</a>
+                                {% if order.status == 'pending' %}
+                                    <a href="{% url 'shop:cancel_order' order.id %}" class="btn btn-outline-danger btn-sm">取消订单</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <h4>暂无订单</h4>
+            <p>您还没有创建任何订单</p>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-primary">去购物</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

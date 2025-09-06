@@ -1,0 +1,72 @@
+<!-- shop/templates/shop/checkout.html -->
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}结算 - 我的商城{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>结算</h1>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>收货地址</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">选择收货地址</label>
+                            {% if form.address_id.field.queryset %}
+                                {% for address in form.address_id.field.queryset %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="address_id" id="address_{{ address.id }}" value="{{ address.id }}" {% if forloop.first %}checked{% endif %}>
+                                    <label class="form-check-label" for="address_{{ address.id }}">
+                                        {{ address.receiver }} - {{ address.phone }}<br>
+                                        <small class="text-muted">{{ address.province }} {{ address.city }} {{ address.district }} {{ address.address_detail }}</small>
+                                        {% if address.is_default %}<span class="badge bg-primary ms-2">默认</span>{% endif %}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">您还没有添加收货地址</p>
+                                <a href="{% url 'shop:address_create' %}" class="btn btn-outline-primary btn-sm">添加地址</a>
+                            {% endif %}
+                        </div>
+                        
+                        {% if form.address_id.field.queryset %}
+                            <button type="submit" class="btn btn-success">确认下单</button>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>订单摘要</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <div>
+                            <h6 class="mb-0">{{ item.product.name }}</h6>
+                            <small class="text-muted">数量: {{ item.quantity }}</small>
+                        </div>
+                        <div>¥{{ item.subtotal }}</div>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <strong>总计:</strong>
+                        <strong class="text-danger">¥{{ cart.total_price }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

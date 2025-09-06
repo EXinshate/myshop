@@ -1,0 +1,62 @@
+<!-- shop/templates/shop/profile.html -->
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}个人中心 - 我的商城{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>个人中心</h1>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>用户信息</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>用户名:</strong> {{ user.username }}</p>
+                    <p><strong>邮箱:</strong> {{ user.email }}</p>
+                    <p><strong>注册时间:</strong> {{ user.date_joined }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>快捷操作</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'shop:order_list' %}" class="btn btn-primary w-100">
+                                <div class="fs-4">我的订单</div>
+                                <div>查看所有订单</div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'shop:address_list' %}" class="btn btn-success w-100">
+                                <div class="fs-4">收货地址</div>
+                                <div>管理收货地址</div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'shop:cart' %}" class="btn btn-info w-100">
+                                <div class="fs-4">购物车</div>
+                                <div>查看购物车</div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'shop:product_list' %}" class="btn btn-warning w-100">
+                                <div class="fs-4">继续购物</div>
+                                <div>浏览商品</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
